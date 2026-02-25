@@ -1,0 +1,16 @@
+{% extends "app/base.html" %}
+{% block content %}
+<h2>Login <span class="vuln-label">VULN-08: SQL Injection · VULN-04: No CSRF</span></h2>
+<p>Try username: <code>' OR '1'='1</code> with any password to bypass authentication.</p>
+<div class="box">
+  <!-- No {% csrf_token %} — CSRF protection absent -->
+  <form method="post">
+    <label>Username</label>
+    <input name="username" placeholder="' OR '1'='1">
+    <label>Password</label>
+    <input name="password" type="password" placeholder="anything">
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+    <button type="submit">Login</button>
+  </form>
+</div>
+{% endblock %}

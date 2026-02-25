@@ -1,0 +1,13 @@
+{% extends "app/base.html" %}
+{% block content %}
+<h2>Register <span class="vuln-label">VULN-07: Plaintext Password</span></h2>
+<div class="box">
+  <form method="post">
+    <label>Username</label><input name="username">
+    <label>Password</label><input name="password" type="password">
+    <label>Email</label><input name="email" type="email">
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+    <button type="submit">Register</button>
+  </form>
+</div>
+{% endblock %}

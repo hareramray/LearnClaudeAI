@@ -1,0 +1,16 @@
+{% extends "app/base.html" %}
+{% block content %}
+<h1>VulnBlog <span class="vuln-label">Intentionally Vulnerable</span></h1>
+<p>A Django application containing deliberate security vulnerabilities for educational purposes.</p>
+
+<h2>Posts</h2>
+{% for post in posts %}
+<div class="box">
+  <h3>{{ post.1 }}</h3>
+  <!-- [VULN-11b] Stored XSS: post content rendered without escaping via |safe -->
+  <p>{{ post.2|safe }}</p>
+</div>
+{% empty %}
+<p>No posts yet. <a href="/register/">Register</a> and create one.</p>
+{% endfor %}
+{% endblock %}

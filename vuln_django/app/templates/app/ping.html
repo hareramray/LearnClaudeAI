@@ -1,0 +1,16 @@
+{% extends "app/base.html" %}
+{% block content %}
+<h2>Ping <span class="vuln-label">VULN-14: Command Injection</span></h2>
+<p>Payload: <code>127.0.0.1; whoami</code> or <code>127.0.0.1 && cat /etc/passwd</code></p>
+<div class="box">
+  <form method="get">
+    <label>Host / IP</label>
+    <input name="host" value="{{ host }}">
+    <button type="submit">Ping</button>
+  </form>
+  {% if result %}
+  <h3>Output:</h3>
+  <pre>{{ result }}</pre>
+  {% endif %}
+</div>
+{% endblock %}

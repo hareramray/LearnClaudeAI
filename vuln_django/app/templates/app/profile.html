@@ -1,0 +1,14 @@
+{% extends "app/base.html" %}
+{% block content %}
+<h2>Profile <span class="vuln-label">VULN-09: IDOR</span></h2>
+<p>Access any user profile by changing <code>?id=</code>. No ownership check is performed.</p>
+<div class="box">
+  <p><strong>Username:</strong> {{ target.username }}</p>
+  <p><strong>Email:</strong> {{ target.email }}</p>
+  <!-- [VULN-18b] Password shown in profile (plaintext) -->
+  <p><strong>Password (plaintext!):</strong> {{ target.password }}</p>
+  <p><strong>Admin:</strong> {{ target.is_admin }}</p>
+  <!-- [VULN-11c] Stored XSS via bio field rendered with |safe -->
+  <p><strong>Bio:</strong> {{ target.bio|safe }}</p>
+</div>
+{% endblock %}

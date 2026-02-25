@@ -1,0 +1,17 @@
+{% extends "app/base.html" %}
+{% block content %}
+<h2>Admin Panel <span class="vuln-label">VULN-17: Broken Access Control · VULN-18: Sensitive Data Exposure</span></h2>
+<p>Access granted via <code>?role=admin</code> — no server-side authentication check.</p>
+<table border="1" cellpadding="6" style="border-collapse:collapse; width:100%">
+  <tr><th>ID</th><th>Username</th><th>Email</th><th>Password (plaintext)</th><th>Admin</th></tr>
+  {% for u in users %}
+  <tr>
+    <td><a href="/profile/?id={{ u.id }}">{{ u.id }}</a></td>
+    <td>{{ u.username }}</td>
+    <td>{{ u.email }}</td>
+    <td style="color:red">{{ u.password }}</td>
+    <td>{{ u.is_admin }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

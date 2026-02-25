@@ -1,0 +1,3 @@
+Welcome to VulnBlog!
+This file is served by the vulnerable file-read endpoint.
+Try: /file/?name=../../manage.py  to read application source via path traversal.

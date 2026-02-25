@@ -1,0 +1,20 @@
+{% extends "app/base.html" %}
+{% block content %}
+<h2>Search <span class="vuln-label">VULN-10: SQL Injection · VULN-11: Reflected XSS</span></h2>
+<p>XSS payload: <code>&lt;script&gt;alert(1)&lt;/script&gt;</code><br>
+   SQLi payload: <code>%' UNION SELECT 1,username,password FROM app_user--</code></p>
+<div class="box">
+  <form method="get">
+    <input name="q" value="{{ query }}" placeholder="Search posts...">
+    <button type="submit">Search</button>
+  </form>
+  <!-- [VULN-11] query echoed unescaped — reflected XSS -->
+  <p>Results for: {{ query|safe }}</p>
+  {% for row in results %}
+  <div class="box">
+    <strong>#{{ row.0 }} — {{ row.1 }}</strong>
+    <p>{{ row.2 }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
